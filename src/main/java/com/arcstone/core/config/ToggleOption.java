@@ -4,6 +4,7 @@ import java.util.Locale;
 
 public enum ToggleOption {
     PROTECTION_CAP("enchantment-rules.protection-cap.enabled", "Protection cap"),
+    SHARPNESS_CAP("enchantment-rules.sharpness-cap.enabled", "Sharpness cap"),
     FIRE_ASPECT("enchantment-rules.disable-fire-aspect", "Fire Aspect"),
     MACE_ENCHANT("enchantment-rules.disable-mace-enchant", "Mace enchant");
 
@@ -31,6 +32,7 @@ public enum ToggleOption {
         String normalized = value.toLowerCase(Locale.ROOT).replace('_', '-');
         return switch (normalized) {
             case "protection", "protection-cap", "prot", "protectioncap" -> PROTECTION_CAP;
+            case "sharpness", "sharpness-cap", "sharp", "sharpnesscap" -> SHARPNESS_CAP;
             case "fire", "fire-aspect", "fireaspect" -> FIRE_ASPECT;
             case "mace", "mace-enchant", "maceenchant" -> MACE_ENCHANT;
             default -> null;

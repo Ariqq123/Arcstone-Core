@@ -15,7 +15,11 @@ Fungsinya menjaga balance PvP dan progression agar enchant tertentu tidak terlal
 - `Fire Aspect` juga tidak bisa ditambahkan lewat anvil.
 - Jika ada item/buku yang punya `Fire Aspect`, enchant tersebut akan dihapus.
 
-### 3) Mace tidak bisa dienchant
+### 3) Sharpness maksimal level IV
+- Enchant `Sharpness` hanya diizinkan sampai level `IV`.
+- Jika item atau buku punya `Sharpness V+`, levelnya akan diturunkan ke `IV`.
+
+### 4) Mace tidak bisa dienchant
 - Mace tidak bisa diberi enchant baru.
 - Jika ditemukan mace yang sudah ber-enchant, enchant pada mace akan dibersihkan.
 
@@ -27,7 +31,7 @@ Fungsinya menjaga balance PvP dan progression agar enchant tertentu tidak terlal
 ## FAQ
 
 ### Kenapa enchant saya tiba-tiba hilang atau turun level?
-Karena enchant tersebut melanggar aturan server (misalnya Fire Aspect atau Protection di atas II).
+Karena enchant tersebut melanggar aturan server (misalnya Fire Aspect, Protection di atas II, atau Sharpness di atas IV).
 
 ### Kenapa mace saya tidak bisa dienchant?
 Memang dibatasi oleh aturan server untuk menjaga balance.

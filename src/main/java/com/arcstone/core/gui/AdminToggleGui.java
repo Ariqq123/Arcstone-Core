@@ -14,9 +14,10 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 public final class AdminToggleGui {
-    public static final int SLOT_PROTECTION = 11;
-    public static final int SLOT_FIRE_ASPECT = 13;
-    public static final int SLOT_MACE = 15;
+    public static final int SLOT_PROTECTION = 10;
+    public static final int SLOT_SHARPNESS = 12;
+    public static final int SLOT_FIRE_ASPECT = 14;
+    public static final int SLOT_MACE = 16;
     public static final int SLOT_RELOAD = 22;
 
     private final ArcstoneCorePlugin plugin;
@@ -52,6 +53,15 @@ public final class AdminToggleGui {
                         "&bProtection cap max II",
                         settings.isProtectionCapEnabled(),
                         "Limits Protection to level II."
+                )
+        );
+        inventory.setItem(
+                SLOT_SHARPNESS,
+                buildToggleItem(
+                        Material.DIAMOND_SWORD,
+                        "&fSharpness cap max IV",
+                        settings.isSharpnessCapEnabled(),
+                        "Limits Sharpness to level IV."
                 )
         );
         inventory.setItem(
@@ -91,6 +101,7 @@ public final class AdminToggleGui {
     public ToggleOption getOptionBySlot(int slot) {
         return switch (slot) {
             case SLOT_PROTECTION -> ToggleOption.PROTECTION_CAP;
+            case SLOT_SHARPNESS -> ToggleOption.SHARPNESS_CAP;
             case SLOT_FIRE_ASPECT -> ToggleOption.FIRE_ASPECT;
             case SLOT_MACE -> ToggleOption.MACE_ENCHANT;
             default -> null;

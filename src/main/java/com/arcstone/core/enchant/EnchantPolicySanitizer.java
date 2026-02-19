@@ -11,10 +11,12 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 public final class EnchantPolicySanitizer {
     private final Enchantment protectionEnchant;
+    private final Enchantment sharpnessEnchant;
     private final Enchantment fireAspectEnchant;
 
     public EnchantPolicySanitizer() {
         this.protectionEnchant = requireEnchantment("protection");
+        this.sharpnessEnchant = requireEnchantment("sharpness");
         this.fireAspectEnchant = requireEnchantment("fire_aspect");
     }
 
@@ -24,6 +26,10 @@ public final class EnchantPolicySanitizer {
 
     public Enchantment getFireAspectEnchant() {
         return fireAspectEnchant;
+    }
+
+    public Enchantment getSharpnessEnchant() {
+        return sharpnessEnchant;
     }
 
     public ItemStack sanitize(ItemStack input, RuleSettings settings) {
@@ -62,6 +68,15 @@ public final class EnchantPolicySanitizer {
             }
         }
 
+        if (settings.isSharpnessCapEnabled()) {
+            int level = meta.getEnchantLevel(sharpnessEnchant);
+            if (level > settings.getSharpnessMaxLevel()) {
+                meta.removeEnchant(sharpnessEnchant);
+                meta.addEnchant(sharpnessEnchant, settings.getSharpnessMaxLevel(), true);
+                changed = true;
+            }
+        }
+
         if (meta instanceof EnchantmentStorageMeta storageMeta) {
             if (settings.isMaceEnchantDisabled() && isMace(output.getType()) && !storageMeta.getStoredEnchants().isEmpty()) {
                 for (Enchantment enchantment : new ArrayList<>(storageMeta.getStoredEnchants().keySet())) {
@@ -80,6 +95,15 @@ public final class EnchantPolicySanitizer {
                 if (storedLevel > settings.getProtectionMaxLevel()) {
                     storageMeta.removeStoredEnchant(protectionEnchant);
                     storageMeta.addStoredEnchant(protectionEnchant, settings.getProtectionMaxLevel(), true);
+                    changed = true;
+                }
+            }
+
+            if (settings.isSharpnessCapEnabled()) {
+                int storedLevel = storageMeta.getStoredEnchantLevel(sharpnessEnchant);
+                if (storedLevel > settings.getSharpnessMaxLevel()) {
+                    storageMeta.removeStoredEnchant(sharpnessEnchant);
+                    storageMeta.addStoredEnchant(sharpnessEnchant, settings.getSharpnessMaxLevel(), true);
                     changed = true;
                 }
             }

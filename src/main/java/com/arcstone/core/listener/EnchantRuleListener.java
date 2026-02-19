@@ -19,12 +19,14 @@ public final class EnchantRuleListener implements Listener {
     private final ArcstoneCorePlugin plugin;
     private final EnchantPolicySanitizer sanitizer;
     private final Enchantment protectionEnchant;
+    private final Enchantment sharpnessEnchant;
     private final Enchantment fireAspectEnchant;
 
     public EnchantRuleListener(ArcstoneCorePlugin plugin, EnchantPolicySanitizer sanitizer) {
         this.plugin = plugin;
         this.sanitizer = sanitizer;
         this.protectionEnchant = sanitizer.getProtectionEnchant();
+        this.sharpnessEnchant = sanitizer.getSharpnessEnchant();
         this.fireAspectEnchant = sanitizer.getFireAspectEnchant();
     }
 
@@ -62,6 +64,12 @@ public final class EnchantRuleListener implements Listener {
                     && offer.getEnchantmentLevel() > settings.getProtectionMaxLevel()) {
                 offer.setEnchantmentLevel(settings.getProtectionMaxLevel());
             }
+
+            if (settings.isSharpnessCapEnabled()
+                    && sharpnessEnchant.equals(offer.getEnchantment())
+                    && offer.getEnchantmentLevel() > settings.getSharpnessMaxLevel()) {
+                offer.setEnchantmentLevel(settings.getSharpnessMaxLevel());
+            }
         }
     }
 
@@ -87,6 +95,13 @@ public final class EnchantRuleListener implements Listener {
             Integer level = enchantsToAdd.get(protectionEnchant);
             if (level != null && level > settings.getProtectionMaxLevel()) {
                 enchantsToAdd.put(protectionEnchant, settings.getProtectionMaxLevel());
+            }
+        }
+
+        if (settings.isSharpnessCapEnabled()) {
+            Integer level = enchantsToAdd.get(sharpnessEnchant);
+            if (level != null && level > settings.getSharpnessMaxLevel()) {
+                enchantsToAdd.put(sharpnessEnchant, settings.getSharpnessMaxLevel());
             }
         }
 
