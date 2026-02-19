@@ -1,0 +1,11 @@
+com\arcstone\core\gui\AdminToggleGui.class
+com\arcstone\core\listener\InventorySanitizationListener.class
+com\arcstone\core\ArcstoneCorePlugin.class
+com\arcstone\core\config\RuleSettings$1.class
+com\arcstone\core\config\RuleSettings.class
+com\arcstone\core\gui\AdminToggleGui$AdminGuiHolder.class
+com\arcstone\core\listener\AdminGuiListener.class
+com\arcstone\core\enchant\EnchantPolicySanitizer.class
+com\arcstone\core\command\ArcstoneAdminCommand.class
+com\arcstone\core\config\ToggleOption.class
+com\arcstone\core\listener\EnchantRuleListener.class

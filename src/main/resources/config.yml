@@ -1,0 +1,9 @@
+enchantment-rules:
+  protection-cap:
+    enabled: true
+    max-level: 2
+  disable-fire-aspect: true
+  disable-mace-enchant: true
+
+gui:
+  title: "&8Arcstone Enchant Rules"

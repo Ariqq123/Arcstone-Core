@@ -1,0 +1,18 @@
+name: ArcstoneCore
+version: ${project.version}
+main: com.arcstone.core.ArcstoneCorePlugin
+api-version: "1.20"
+author: ARI
+description: Configurable enchantment restrictions for Paper 1.20+.
+
+commands:
+  arcstonecore:
+    description: Manage Arcstone enchantment restrictions.
+    usage: /<command> <reload|gui|toggle>
+    aliases: [acore, acontrol]
+    permission: arcstonecore.admin
+
+permissions:
+  arcstonecore.admin:
+    default: op
+    description: Allows access to ArcstoneCore admin command.
