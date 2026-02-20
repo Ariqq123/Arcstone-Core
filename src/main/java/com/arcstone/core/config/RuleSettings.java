@@ -9,6 +9,10 @@ public final class RuleSettings {
     private final int sharpnessMaxLevel;
     private final boolean fireAspectDisabled;
     private final boolean maceEnchantDisabled;
+    private final boolean villagerMendingRarityEnabled;
+    private final double villagerMendingKeepChance;
+    private final boolean fishingMendingRarityEnabled;
+    private final double fishingMendingKeepChance;
 
     private RuleSettings(
             boolean protectionCapEnabled,
@@ -16,7 +20,11 @@ public final class RuleSettings {
             boolean sharpnessCapEnabled,
             int sharpnessMaxLevel,
             boolean fireAspectDisabled,
-            boolean maceEnchantDisabled
+            boolean maceEnchantDisabled,
+            boolean villagerMendingRarityEnabled,
+            double villagerMendingKeepChance,
+            boolean fishingMendingRarityEnabled,
+            double fishingMendingKeepChance
     ) {
         this.protectionCapEnabled = protectionCapEnabled;
         this.protectionMaxLevel = protectionMaxLevel;
@@ -24,6 +32,10 @@ public final class RuleSettings {
         this.sharpnessMaxLevel = sharpnessMaxLevel;
         this.fireAspectDisabled = fireAspectDisabled;
         this.maceEnchantDisabled = maceEnchantDisabled;
+        this.villagerMendingRarityEnabled = villagerMendingRarityEnabled;
+        this.villagerMendingKeepChance = villagerMendingKeepChance;
+        this.fishingMendingRarityEnabled = fishingMendingRarityEnabled;
+        this.fishingMendingKeepChance = fishingMendingKeepChance;
     }
 
     public static RuleSettings fromConfig(FileConfiguration config) {
@@ -37,13 +49,21 @@ public final class RuleSettings {
 
         boolean disableFireAspect = config.getBoolean("enchantment-rules.disable-fire-aspect", true);
         boolean disableMaceEnchant = config.getBoolean("enchantment-rules.disable-mace-enchant", true);
+        boolean villagerMendingRarityEnabled = config.getBoolean("loot-rules.mending-villager.enabled", true);
+        double villagerMendingKeepChance = clampChance(config.getDouble("loot-rules.mending-villager.keep-chance", 0.35D));
+        boolean fishingMendingRarityEnabled = config.getBoolean("loot-rules.mending-fishing.enabled", true);
+        double fishingMendingKeepChance = clampChance(config.getDouble("loot-rules.mending-fishing.keep-chance", 0.25D));
         return new RuleSettings(
                 protectionEnabled,
                 clampedMax,
                 sharpnessEnabled,
                 clampedSharpnessMax,
                 disableFireAspect,
-                disableMaceEnchant
+                disableMaceEnchant,
+                villagerMendingRarityEnabled,
+                villagerMendingKeepChance,
+                fishingMendingRarityEnabled,
+                fishingMendingKeepChance
         );
     }
 
@@ -71,12 +91,34 @@ public final class RuleSettings {
         return maceEnchantDisabled;
     }
 
+    public boolean isVillagerMendingRarityEnabled() {
+        return villagerMendingRarityEnabled;
+    }
+
+    public double getVillagerMendingKeepChance() {
+        return villagerMendingKeepChance;
+    }
+
+    public boolean isFishingMendingRarityEnabled() {
+        return fishingMendingRarityEnabled;
+    }
+
+    public double getFishingMendingKeepChance() {
+        return fishingMendingKeepChance;
+    }
+
     public boolean isOptionEnabled(ToggleOption option) {
         return switch (option) {
             case PROTECTION_CAP -> protectionCapEnabled;
             case SHARPNESS_CAP -> sharpnessCapEnabled;
             case FIRE_ASPECT -> fireAspectDisabled;
             case MACE_ENCHANT -> maceEnchantDisabled;
+            case VILLAGER_MENDING_RARITY -> villagerMendingRarityEnabled;
+            case FISHING_MENDING_RARITY -> fishingMendingRarityEnabled;
         };
+    }
+
+    private static double clampChance(double value) {
+        return Math.max(0.0D, Math.min(1.0D, value));
     }
 }

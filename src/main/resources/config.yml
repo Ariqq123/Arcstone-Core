@@ -8,5 +8,13 @@ enchantment-rules:
   disable-fire-aspect: true
   disable-mace-enchant: true
 
+loot-rules:
+  mending-villager:
+    enabled: true
+    keep-chance: 0.35
+  mending-fishing:
+    enabled: true
+    keep-chance: 0.25
+
 gui:
   title: "&8Arcstone Enchant Rules"

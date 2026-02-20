@@ -6,7 +6,9 @@ public enum ToggleOption {
     PROTECTION_CAP("enchantment-rules.protection-cap.enabled", "Protection cap"),
     SHARPNESS_CAP("enchantment-rules.sharpness-cap.enabled", "Sharpness cap"),
     FIRE_ASPECT("enchantment-rules.disable-fire-aspect", "Fire Aspect"),
-    MACE_ENCHANT("enchantment-rules.disable-mace-enchant", "Mace enchant");
+    MACE_ENCHANT("enchantment-rules.disable-mace-enchant", "Mace enchant"),
+    VILLAGER_MENDING_RARITY("loot-rules.mending-villager.enabled", "Villager mending rarity"),
+    FISHING_MENDING_RARITY("loot-rules.mending-fishing.enabled", "Fishing mending rarity");
 
     private final String configPath;
     private final String displayName;
@@ -35,6 +37,8 @@ public enum ToggleOption {
             case "sharpness", "sharpness-cap", "sharp", "sharpnesscap" -> SHARPNESS_CAP;
             case "fire", "fire-aspect", "fireaspect" -> FIRE_ASPECT;
             case "mace", "mace-enchant", "maceenchant" -> MACE_ENCHANT;
+            case "villager-mending", "villagermending", "villager", "mending-villager" -> VILLAGER_MENDING_RARITY;
+            case "fishing-mending", "fishingmending", "fishing", "mending-fishing" -> FISHING_MENDING_RARITY;
             default -> null;
         };
     }

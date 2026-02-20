@@ -52,13 +52,13 @@ public final class ArcstoneAdminCommand implements CommandExecutor, TabCompleter
             }
             case "toggle" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(ChatColor.RED + "Usage: /" + label + " toggle <protection|sharpness|fire-aspect|mace> [on|off]");
+                    sender.sendMessage(ChatColor.RED + "Usage: /" + label + " toggle <protection|sharpness|fire-aspect|mace|villager-mending|fishing-mending> [on|off]");
                     return true;
                 }
 
                 ToggleOption option = ToggleOption.fromInput(args[1]);
                 if (option == null) {
-                    sender.sendMessage(ChatColor.RED + "Unknown option. Use: protection, sharpness, fire-aspect, mace");
+                    sender.sendMessage(ChatColor.RED + "Unknown option. Use: protection, sharpness, fire-aspect, mace, villager-mending, fishing-mending");
                     return true;
                 }
 
@@ -100,7 +100,7 @@ public final class ArcstoneAdminCommand implements CommandExecutor, TabCompleter
         }
 
         if (args.length == 2 && args[0].equalsIgnoreCase("toggle")) {
-            return filter(List.of("protection", "sharpness", "fire-aspect", "mace"), args[1]);
+            return filter(List.of("protection", "sharpness", "fire-aspect", "mace", "villager-mending", "fishing-mending"), args[1]);
         }
 
         if (args.length == 3 && args[0].equalsIgnoreCase("toggle")) {
@@ -114,7 +114,7 @@ public final class ArcstoneAdminCommand implements CommandExecutor, TabCompleter
         sender.sendMessage(ChatColor.YELLOW + "ArcstoneCore commands:");
         sender.sendMessage(ChatColor.GRAY + "/" + label + " reload");
         sender.sendMessage(ChatColor.GRAY + "/" + label + " gui");
-        sender.sendMessage(ChatColor.GRAY + "/" + label + " toggle <protection|sharpness|fire-aspect|mace> [on|off]");
+        sender.sendMessage(ChatColor.GRAY + "/" + label + " toggle <protection|sharpness|fire-aspect|mace|villager-mending|fishing-mending> [on|off]");
     }
 
     private Boolean parseBoolean(String value) {

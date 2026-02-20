@@ -8,6 +8,7 @@ import com.arcstone.core.gui.AdminToggleGui;
 import com.arcstone.core.listener.AdminGuiListener;
 import com.arcstone.core.listener.EnchantRuleListener;
 import com.arcstone.core.listener.InventorySanitizationListener;
+import com.arcstone.core.listener.MendingRarityListener;
 import org.bukkit.ChatColor;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -27,6 +28,7 @@ public final class ArcstoneCorePlugin extends JavaPlugin {
 
         InventorySanitizationListener inventorySanitizationListener = new InventorySanitizationListener(this, enchantPolicySanitizer);
         getServer().getPluginManager().registerEvents(new EnchantRuleListener(this, enchantPolicySanitizer), this);
+        getServer().getPluginManager().registerEvents(new MendingRarityListener(this), this);
         getServer().getPluginManager().registerEvents(new AdminGuiListener(this, adminToggleGui), this);
         getServer().getPluginManager().registerEvents(inventorySanitizationListener, this);
 

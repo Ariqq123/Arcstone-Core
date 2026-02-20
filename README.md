@@ -23,10 +23,19 @@ Fungsinya menjaga balance PvP dan progression agar enchant tertentu tidak terlal
 - Mace tidak bisa diberi enchant baru.
 - Jika ditemukan mace yang sudah ber-enchant, enchant pada mace akan dibersihkan.
 
+### 5) Mending dari trade villager dibuat lebih langka
+- Saat villager generate trade baru, trade yang berisi `Mending` tidak selalu lolos.
+- Peluang lolosnya bisa diatur admin di config.
+
+### 6) Mending dari fishing loot dibuat lebih langka
+- Saat memancing dan dapat loot dengan `Mending`, loot tersebut tidak selalu dipertahankan.
+- Peluang lolosnya bisa diatur admin di config.
+
 ## Yang Akan Player Rasakan di Gameplay
 - Hasil enchant di enchanting table bisa berubah mengikuti aturan server.
 - Kombinasi anvil tertentu bisa gagal (result kosong) kalau melanggar aturan.
 - Enchant terlarang bisa otomatis hilang saat item diproses sistem server.
+- Mending dari villager/fishing akan terasa lebih susah didapat dibanding vanilla biasa.
 
 ## FAQ
 

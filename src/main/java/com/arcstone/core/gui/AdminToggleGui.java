@@ -4,6 +4,7 @@ import com.arcstone.core.ArcstoneCorePlugin;
 import com.arcstone.core.config.RuleSettings;
 import com.arcstone.core.config.ToggleOption;
 import java.util.List;
+import java.util.Locale;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -18,7 +19,9 @@ public final class AdminToggleGui {
     public static final int SLOT_SHARPNESS = 12;
     public static final int SLOT_FIRE_ASPECT = 14;
     public static final int SLOT_MACE = 16;
-    public static final int SLOT_RELOAD = 22;
+    public static final int SLOT_VILLAGER_MENDING = 20;
+    public static final int SLOT_FISHING_MENDING = 22;
+    public static final int SLOT_RELOAD = 24;
 
     private final ArcstoneCorePlugin plugin;
 
@@ -87,6 +90,24 @@ public final class AdminToggleGui {
                         "Stops new enchantments from being added to mace."
                 )
         );
+        inventory.setItem(
+                SLOT_VILLAGER_MENDING,
+                buildToggleItem(
+                        Material.EMERALD,
+                        "&aVillager mending rarity",
+                        settings.isVillagerMendingRarityEnabled(),
+                        "Mending trade keep chance: " + toPercent(settings.getVillagerMendingKeepChance())
+                )
+        );
+        inventory.setItem(
+                SLOT_FISHING_MENDING,
+                buildToggleItem(
+                        Material.FISHING_ROD,
+                        "&3Fishing mending rarity",
+                        settings.isFishingMendingRarityEnabled(),
+                        "Mending loot keep chance: " + toPercent(settings.getFishingMendingKeepChance())
+                )
+        );
 
         inventory.setItem(
                 SLOT_RELOAD,
@@ -104,6 +125,8 @@ public final class AdminToggleGui {
             case SLOT_SHARPNESS -> ToggleOption.SHARPNESS_CAP;
             case SLOT_FIRE_ASPECT -> ToggleOption.FIRE_ASPECT;
             case SLOT_MACE -> ToggleOption.MACE_ENCHANT;
+            case SLOT_VILLAGER_MENDING -> ToggleOption.VILLAGER_MENDING_RARITY;
+            case SLOT_FISHING_MENDING -> ToggleOption.FISHING_MENDING_RARITY;
             default -> null;
         };
     }
@@ -139,6 +162,10 @@ public final class AdminToggleGui {
 
     private String color(String text) {
         return ChatColor.translateAlternateColorCodes('&', text);
+    }
+
+    private String toPercent(double chance) {
+        return String.format(Locale.ROOT, "%.0f%%", chance * 100.0D);
     }
 
     private static final class AdminGuiHolder implements InventoryHolder {
